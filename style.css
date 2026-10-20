@@ -1,0 +1,248 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080612;
+    --purple: #a855f7;
+    --pink: #e879f9;
+    --text: #f5f0ff;
+    --muted: #a99bbd;
+    --border: rgba(192, 132, 252, 0.25);
+}
+
+body {
+    min-height: 100vh;
+    padding: 28px 14px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 15% 10%, #5b21b633, transparent 38%),
+        radial-gradient(ellipse at 85% 90%, #c026d322, transparent 35%),
+        var(--bg);
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 540px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: linear-gradient(145deg, #171025, #0d0918 75%);
+    box-shadow: 0 25px 80px #0008, 0 0 35px #9333ea18;
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    margin-bottom: 8px;
+    color: var(--pink);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(23px, 5vw, 30px);
+}
+
+h1 span {
+    color: #c084fc;
+    text-shadow: 0 0 20px #a855f755;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.tool-btn, .small-btn {
+    padding: 9px 13px;
+    border: 1px solid #a855f766;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #28163e, #171025);
+    color: #e9d5ff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.tool-btn:hover, .small-btn:hover {
+    border-color: var(--pink);
+    box-shadow: 0 0 14px #a855f744;
+}
+
+.screen {
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #a855f744;
+    border-radius: 15px;
+    background: #080511;
+    box-shadow: inset 0 4px 18px #0007;
+}
+
+#status {
+    min-height: 18px;
+    margin-bottom: 6px;
+    color: var(--muted);
+    text-align: right;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+#display {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #e9d5ff;
+    text-align: right;
+    font-family: Consolas, monospace;
+    font-size: clamp(25px, 6vw, 34px);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.buttons button {
+    min-width: 0;
+    height: 51px;
+    border: 1px solid #ffffff0d;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #251b38, #191326);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.18s ease;
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+    border-color: #c084fc99;
+    background: #382050;
+    box-shadow: 0 5px 18px #a855f725;
+}
+
+.buttons button:active {
+    transform: scale(0.96);
+}
+
+.buttons .danger {
+    background: #4a183e;
+    color: #f0abfc;
+}
+
+.buttons .operator {
+    color: #d8b4fe;
+}
+
+.buttons .equals {
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    box-shadow: 0 0 18px #9333ea30;
+}
+
+.panel {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #0b0715;
+}
+
+.panel h2 {
+    margin-bottom: 10px;
+    color: #e9d5ff;
+    font-size: 15px;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#historyList {
+    padding-left: 18px;
+    color: #d8b4fe;
+}
+
+#historyList li {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+#historyList li:hover {
+    color: var(--pink);
+}
+
+#historyList .empty-history {
+    color: var(--muted);
+    cursor: default;
+}
+
+footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #a855f722;
+    color: var(--muted);
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 400px) {
+    .calculator {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .buttons {
+        gap: 6px;
+    }
+
+    .buttons button {
+        height: 45px;
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="calculator">
+        <header class="heading">
+            <p class="eyebrow">PRECISION • POWER • INTELLIGENCE</p>
+            <h1>Scientific <span>Calculator</span></h1>
+        </header>
+
+        <div class="toolbar">
+            <button id="angleMode" class="tool-btn" type="button">DEG</button>
+            <button id="historyToggle" class="tool-btn" type="button">History</button>
+            <button id="voiceButton" class="tool-btn" type="button">🎙 Voice</button>
+        </div>
+
+        <section id="historyPanel" class="panel" hidden>
+            <div class="panel-heading">
+                <h2>Calculation History</h2>
+                <button id="clearHistory" class="small-btn" type="button">Clear</button>
+            </div>
+            <ul id="historyList"></ul>
+        </section>
+
+        <section class="screen">
+            <div id="status" aria-live="polite">Ready to calculate</div>
+            <input id="display" type="text" placeholder="0" readonly
+                   aria-label="Calculator display">
+        </section>
+
+        <div class="buttons">
+            <button data-action="clear" class="danger">C</button>
+            <button data-action="delete" class="danger">DEL</button>
+            <button data-value="(">(</button>
+            <button data-value=")">)</button>
+            <button data-value="÷" class="operator">÷</button>
+
+            <button data-function="sin">sin</button>
+            <button data-function="cos">cos</button>
+            <button data-function="tan">tan</button>
+            <button data-function="sqrt">√</button>
+            <button data-value="×" class="operator">×</button>
+
+            <button data-value="7">7</button>
+            <button data-value="8">8</button>
+            <button data-value="9">9</button>
+            <button data-function="log">log</button>
+            <button data-value="−" class="operator">−</button>
+
+            <button data-value="4">4</button>
+            <button data-value="5">5</button>
+            <button data-value="6">6</button>
+            <button data-function="ln">ln</button>
+            <button data-value="+" class="operator">+</button>
+
+            <button data-value="1">1</button>
+            <button data-value="2">2</button>
+            <button data-value="3">3</button>
+            <button data-function="square">x²</button>
+            <button data-value="^" class="operator">^</button>
+
+            <button data-value="0">0</button>
+            <button data-value=".">.</button>
+            <button data-value="π">π</button>
+            <button data-value="e">e</button>
+            <button data-action="equals" class="equals">=</button>
+
+            <button data-function="asin">sin⁻¹</button>
+            <button data-function="acos">cos⁻¹</button>
+            <button data-function="atan">tan⁻¹</button>
+            <button data-function="factorial">x!</button>
+            <button data-action="sign">±</button>
+        </div>
+
+        <section class="panel extra-panel">
+            <h2>Step-by-step</h2>
+            <p id="steps">Your calculation explanation will appear here.</p>
+        </section>
+
+        <footer>NEON SCIENTIFIC CALCULATOR • Built with JavaScript</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
