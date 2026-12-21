@@ -4,88 +4,271 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Scientific Calculator</title>
+    <title>Scientific Maths Toolkit</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="calculator">
-        <header class="heading">
-            <p class="eyebrow">PRECISION • POWER • INTELLIGENCE</p>
-            <h1>Scientific <span>Calculator</span></h1>
-        </header>
 
-        <div class="toolbar">
-            <button id="angleMode" class="tool-btn" type="button">DEG</button>
-            <button id="historyToggle" class="tool-btn" type="button">History</button>
-            <button id="voiceButton" class="tool-btn" type="button">🎙 Voice</button>
+<div class="app">
+
+    <header class="header">
+        <div>
+            <h1>NOVA</h1>
+            <p>Scientific Maths Toolkit</p>
         </div>
+        <div class="header-actions">
+            <button id="themeToggle" class="small-btn">☀️</button>
+            <button id="angleMode" class="small-btn">DEG</button>
+        </div>
+    </header>
 
-        <section id="historyPanel" class="panel" hidden>
-            <div class="panel-heading">
-                <h2>Calculation History</h2>
-                <button id="clearHistory" class="small-btn" type="button">Clear</button>
+    <nav class="tool-nav">
+        <button class="nav-btn active" data-tool="calculator">Calculator</button>
+        <button class="nav-btn" data-tool="graph">Graph</button>
+        <button class="nav-btn" data-tool="equation">Equation</button>
+        <button class="nav-btn" data-tool="matrix">Matrix</button>
+        <button class="nav-btn" data-tool="statistics">Statistics</button>
+        <button class="nav-btn" data-tool="converter">Converter</button>
+    </nav>
+
+    <main>
+
+        <!-- SCIENTIFIC CALCULATOR -->
+        <section class="tool-section active" id="calculator">
+
+            <div class="toolbar">
+                <button id="historyToggle">📜 History</button>
+                <button id="voiceButton">🎤 Voice</button>
             </div>
-            <ul id="historyList"></ul>
+
+            <div id="historyPanel" class="panel hidden">
+                <div class="panel-heading">
+                    <h3>Calculation History</h3>
+                    <button id="clearHistory">Clear</button>
+                </div>
+                <div id="historyList"></div>
+            </div>
+
+            <div class="screen">
+                <div id="status">Ready</div>
+                <input type="text" id="display"
+                    placeholder="Enter expression..."
+                    autocomplete="off">
+            </div>
+
+            <div class="buttons">
+                <button data-value="C" class="special">C</button>
+                <button data-value="DEL" class="special">DEL</button>
+                <button data-value="(">(</button>
+                <button data-value=")">)</button>
+                <button data-value="/" class="operator">÷</button>
+
+                <button data-value="sin(">sin</button>
+                <button data-value="cos(">cos</button>
+                <button data-value="tan(">tan</button>
+                <button data-value="sqrt(">√</button>
+                <button data-value="*" class="operator">×</button>
+
+                <button data-value="asin(">sin⁻¹</button>
+                <button data-value="acos(">cos⁻¹</button>
+                <button data-value="atan(">tan⁻¹</button>
+                <button data-value="log(">log</button>
+                <button data-value="-" class="operator">−</button>
+
+                <button data-value="ln(">ln</button>
+                <button data-value="^2">x²</button>
+                <button data-value="^">xʸ</button>
+                <button data-value="!">x!</button>
+                <button data-value="+" class="operator">+</button>
+
+                <button data-value="7">7</button>
+                <button data-value="8">8</button>
+                <button data-value="9">9</button>
+                <button data-value="pi">π</button>
+                <button data-value="e">e</button>
+
+                <button data-value="4">4</button>
+                <button data-value="5">5</button>
+                <button data-value="6">6</button>
+                <button data-value=".">.</button>
+                <button data-value="ANS">ANS</button>
+
+                <button data-value="1">1</button>
+                <button data-value="2">2</button>
+                <button data-value="3">3</button>
+                <button data-value="±">±</button>
+                <button data-value="abs(">abs</button>
+
+                <button data-value="0">0</button>
+                <button data-value="00">00</button>
+                <button data-value="%">%</button>
+                <button data-value="," class="special">,</button>
+                <button data-value="=" class="equals">=</button>
+            </div>
+
+            <div class="panel steps-panel">
+                <h3>Step-by-Step Solution</h3>
+                <div id="steps">Your calculation steps will appear here.</div>
+            </div>
+
         </section>
 
-        <section class="screen">
-            <div id="status" aria-live="polite">Ready to calculate</div>
-            <input id="display" type="text" placeholder="0" readonly
-                   aria-label="Calculator display">
+        <!-- GRAPH PLOTTER -->
+        <section class="tool-section" id="graph">
+            <h2>Graph Plotter</h2>
+            <p>Plot mathematical functions.</p>
+
+            <label for="graphExpression">Function f(x)</label>
+            <input id="graphExpression" type="text"
+                placeholder="Example: x^2">
+
+            <div class="button-row">
+                <button id="plotGraph">Plot Graph</button>
+                <button id="clearGraph">Clear</button>
+            </div>
+
+            <div class="graph-container">
+                <canvas id="graphCanvas" width="700" height="400"></canvas>
+            </div>
+
+            <p id="graphStatus">Enter a function and click Plot Graph.</p>
         </section>
 
-        <div class="buttons">
-            <button data-action="clear" class="danger">C</button>
-            <button data-action="delete" class="danger">DEL</button>
-            <button data-value="(">(</button>
-            <button data-value=")">)</button>
-            <button data-value="÷" class="operator">÷</button>
+        <!-- QUADRATIC EQUATION SOLVER -->
+        <section class="tool-section" id="equation">
+            <h2>Quadratic Equation Solver</h2>
+            <p>Solve ax² + bx + c = 0</p>
 
-            <button data-function="sin">sin</button>
-            <button data-function="cos">cos</button>
-            <button data-function="tan">tan</button>
-            <button data-function="sqrt">√</button>
-            <button data-value="×" class="operator">×</button>
+            <div class="input-grid">
+                <div>
+                    <label for="coefficientA">Coefficient a</label>
+                    <input type="number" id="coefficientA" placeholder="Enter a">
+                </div>
+                <div>
+                    <label for="coefficientB">Coefficient b</label>
+                    <input type="number" id="coefficientB" placeholder="Enter b">
+                </div>
+                <div>
+                    <label for="coefficientC">Coefficient c</label>
+                    <input type="number" id="coefficientC" placeholder="Enter c">
+                </div>
+            </div>
 
-            <button data-value="7">7</button>
-            <button data-value="8">8</button>
-            <button data-value="9">9</button>
-            <button data-function="log">log</button>
-            <button data-value="−" class="operator">−</button>
-
-            <button data-value="4">4</button>
-            <button data-value="5">5</button>
-            <button data-value="6">6</button>
-            <button data-function="ln">ln</button>
-            <button data-value="+" class="operator">+</button>
-
-            <button data-value="1">1</button>
-            <button data-value="2">2</button>
-            <button data-value="3">3</button>
-            <button data-function="square">x²</button>
-            <button data-value="^" class="operator">^</button>
-
-            <button data-value="0">0</button>
-            <button data-value=".">.</button>
-            <button data-value="π">π</button>
-            <button data-value="e">e</button>
-            <button data-action="equals" class="equals">=</button>
-
-            <button data-function="asin">sin⁻¹</button>
-            <button data-function="acos">cos⁻¹</button>
-            <button data-function="atan">tan⁻¹</button>
-            <button data-function="factorial">x!</button>
-            <button data-action="sign">±</button>
-        </div>
-
-        <section class="panel extra-panel">
-            <h2>Step-by-step</h2>
-            <p id="steps">Your calculation explanation will appear here.</p>
+            <button id="solveEquation">Solve Equation</button>
+            <div id="equationResult" class="result-panel">
+                Results will appear here.
+            </div>
         </section>
 
-        <footer>NEON SCIENTIFIC CALCULATOR • Built with JavaScript</footer>
+        <!-- MATRIX CALCULATOR -->
+        <section class="tool-section" id="matrix">
+            <h2>2 × 2 Matrix Calculator</h2>
+
+            <div class="matrix-layout">
+                <div>
+                    <h3>Matrix A</h3>
+                    <div class="matrix-inputs">
+                        <input type="number" id="a11" value="1">
+                        <input type="number" id="a12" value="2">
+                        <input type="number" id="a21" value="3">
+                        <input type="number" id="a22" value="4">
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Matrix B</h3>
+                    <div class="matrix-inputs">
+                        <input type="number" id="b11" value="5">
+                        <input type="number" id="b12" value="6">
+                        <input type="number" id="b21" value="7">
+                        <input type="number" id="b22" value="8">
+                    </div>
+                </div>
+            </div>
+
+            <label for="matrixOperation">Choose Operation</label>
+            <select id="matrixOperation">
+                <option value="add">Addition (A + B)</option>
+                <option value="subtract">Subtraction (A - B)</option>
+                <option value="multiply">Multiplication (A × B)</option>
+                <option value="detA">Determinant of A</option>
+                <option value="detB">Determinant of B</option>
+                <option value="transposeA">Transpose of A</option>
+                <option value="transposeB">Transpose of B</option>
+                <option value="inverseA">Inverse of A</option>
+                <option value="inverseB">Inverse of B</option>
+            </select>
+
+            <button id="calculateMatrix">Calculate</button>
+            <div id="matrixResult" class="result-panel">
+                Matrix result will appear here.
+            </div>
+        </section>
+
+        <!-- STATISTICS CALCULATOR -->
+        <section class="tool-section" id="statistics">
+            <h2>Statistics Calculator</h2>
+            <p>Enter numbers separated by commas.</p>
+
+            <label for="statisticsInput">Data Values</label>
+            <textarea id="statisticsInput"
+                placeholder="Example: 10, 20, 30, 40, 50"></textarea>
+
+            <button id="calculateStatistics">Calculate Statistics</button>
+
+            <div id="statisticsResult" class="result-panel">
+                <p>Mean: —</p>
+                <p>Median: —</p>
+                <p>Mode: —</p>
+                <p>Minimum: —</p>
+                <p>Maximum: —</p>
+                <p>Range: —</p>
+                <p>Standard Deviation: —</p>
+            </div>
+        </section>
+
+        <!-- UNIT CONVERTER -->
+        <section class="tool-section" id="converter">
+            <h2>Unit Converter</h2>
+
+            <label for="conversionCategory">Category</label>
+            <select id="conversionCategory">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+                <option value="time">Time</option>
+            </select>
+
+            <label for="conversionValue">Value</label>
+            <input type="number" id="conversionValue"
+                placeholder="Enter value">
+
+            <div class="input-grid">
+                <div>
+                    <label for="fromUnit">From</label>
+                    <select id="fromUnit"></select>
+                </div>
+                <div>
+                    <label for="toUnit">To</label>
+                    <select id="toUnit"></select>
+                </div>
+            </div>
+
+            <button id="convertUnit">Convert</button>
+            <div id="conversionResult" class="result-panel">
+                Conversion result will appear here.
+            </div>
+        </section>
+
     </main>
 
-    <script src="script.js"></script>
+    <footer>
+        <p>✦ Scientific Maths Toolkit ✦</p>
+        <p>Calculate. Explore. Discover.</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
